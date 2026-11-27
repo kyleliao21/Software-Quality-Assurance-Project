@@ -120,6 +120,8 @@ class FileManager:
                     yield number, line.rstrip("\r\n")
         except OSError as problem:
             raise FatalError(fatal_message("Cannot open file", str(problem.strerror), filename))
+        except UnicodeDecodeError:
+            raise FatalError(fatal_message("Corrupt file", "not a text file", filename))
 
     def _data_lines(self, filename, name_width):
         """Yield (line number, text) for the data lines of an input file: blank lines

@@ -80,9 +80,44 @@ class TransactionProcessor:
         user.credit += transaction.amount
 
     def apply_buy(self, transaction):
-        """04: NOT BUILT YET"""
-        self.error_log.notice(f"buy (04) is not implemented yet; skipped: {transaction.raw_line.rstrip()}")
+        """04: the buyer pays the price to the seller and gets the game"""
+        buyer = self.users.find(transaction.buyer)
+        if buyer is None:                                   
+            self.error_log.constraint_error(
+                "Unknown user", f"buyer '{transaction.buyer}' does not exist", transaction)
+            return
+        game = self.games.find(transaction.game_name)
+        if game is None or game.seller != transaction.seller:   
+            self.error_log.constraint_error(
+                "Unknown game",
+                f"'{transaction.game_name}' is not for sale by '{transaction.seller}'", transaction)
+            return
+        if self.collection.owns(transaction.buyer, transaction.game_name):
+            self.error_log.constraint_error(
+                "Already owned", f"'{transaction.buyer}' already owns '{transaction.game_name}'",
+                transaction)
+            return
+        if not buyer.has_enough_credit(transaction.amount): 
+            self.error_log.constraint_error(
+                "Insufficient credit", f"'{transaction.buyer}' cannot pay for '{transaction.game_name}'",
+                transaction)
+            return
+        buyer.credit -= transaction.amount
+        self.users.find(transaction.seller).credit += transaction.amount
+        self.collection.add(transaction.buyer, transaction.game_name)
 
     def apply_refund(self, transaction):
-        """05: NOT BUILT YET"""
-        self.error_log.notice(f"refund (05) is not implemented yet; skipped: {transaction.raw_line.rstrip()}")
+        """05: move credit from the seller's account to the buyer's account"""
+        buyer = self.users.find(transaction.buyer)
+        seller = self.users.find(transaction.seller)
+        if buyer is None or seller is None:
+            self.error_log.constraint_error(
+                "Unknown user", "buyer and seller must both be current users", transaction)
+            return
+        if not seller.has_enough_credit(transaction.amount):
+            self.error_log.constraint_error(
+                "Insufficient credit", f"seller '{transaction.seller}' cannot refund that amount",
+                transaction)
+            return
+        seller.credit -= transaction.amount
+        buyer.credit += transaction.amount
