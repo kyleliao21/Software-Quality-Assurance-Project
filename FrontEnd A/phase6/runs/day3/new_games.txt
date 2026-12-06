@@ -1,0 +1,7 @@
+Hades                      fulluser        025.00
+Rich Game                  richuser        600.00
+Celeste                    fulluser        020.00
+Hollow Knight              fulluser        015.50
+Balatro                    newseller       014.99
+The Quest For Twenty Five  abcdefghijklmno 999.99
+END                                        000.00

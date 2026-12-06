@@ -1,0 +1,1 @@
+ERROR: Already owned: 'fulluser' already owns 'Stardew Valley' (transaction: 04 Stardew Valley             selluser        fulluser        015.00)

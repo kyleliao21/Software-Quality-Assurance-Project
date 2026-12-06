@@ -1,0 +1,11 @@
+admin           AA 001000.00
+fulluser        FS 000725.51
+buyuser         BS 000525.00
+selluser        SS 000529.99
+richuser        FS 1000998.00
+abcdefghijklmno FS 000100.00
+newbuyer        BS 000085.00
+newseller       SS 000000.00
+newfull         FS 000014.50
+manager1        AM 000000.00
+END                000000.00

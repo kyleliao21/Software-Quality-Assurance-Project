@@ -1,0 +1,25 @@
+01 newbuyer        BS 000000.00
+01 newseller       SS 000000.00
+01 newfull         FS 000000.00
+01 manager1        AM 000000.00
+00                    000000.00
+06 fulluser        FS 000200.00
+03 Celeste                    fulluser        020.00
+03 Hollow Knight              fulluser        015.50
+00                    000000.00
+03 Terraria                   selluser        009.99
+00                    000000.00
+04 Stardew Valley             selluser        buyuser         015.00
+00                    000000.00
+04 Stardew Valley             selluser        fulluser        015.00
+00                    000000.00
+04 Stardew Valley             selluser        fulluser        015.00
+00                    000000.00
+06 richuser        FS 000999.00
+00                    000000.00
+06 richuser        FS 000999.00
+00                    000000.00
+05 buyuser         selluser        000010.00
+00                    000000.00
+00                    000000.00
+00                    000000.00

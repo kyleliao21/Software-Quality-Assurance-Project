@@ -1,5 +1,5 @@
 """main.py
-Games Distribution Service - Back End (Phase 4 rapid prototype)
+Games Distribution Service
 
 PURPOSE: the overnight batch processor. It reads the previous day's user accounts,
          available games and game collection files, applies every transaction of the

@@ -1,0 +1,18 @@
+Enter command:
+Enter username:
+Login successful. Welcome pooruser (FS).
+Enter command:
+Games for sale:
+Stardew Valley - selluser - 15.00
+Hades - fulluser - 25.00
+Pricey Game - selluser - 999.99
+Rich Game - richuser - 600.00
+Enter command:
+Enter search query:
+Games matching "dew":
+Stardew Valley - selluser - 15.00
+Users matching "dew":
+No users found.
+Enter command:
+Logout successful.
+Enter command:

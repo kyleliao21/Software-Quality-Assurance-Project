@@ -1,0 +1,1 @@
+ERROR: Duplicate username: user 'tempuser' already exists (transaction: 01 tempuser        FS 000000.00)

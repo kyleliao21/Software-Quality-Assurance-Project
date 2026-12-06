@@ -1,0 +1,19 @@
+06 newbuyer        BS 000100.00
+04 Celeste                    fulluser        newbuyer        020.00
+00                    000000.00
+03 Balatro                    newseller       014.99
+00                    000000.00
+04 Terraria                   selluser        fulluser        009.99
+00                    000000.00
+06 buyuser         BS 000050.00
+00                    000000.00
+02 pooruser        FS 000005.00
+00                    000000.00
+06 newfull         FS 000030.00
+04 Hollow Knight              fulluser        newfull         015.50
+00                    000000.00
+04 Celeste                    fulluser        buyuser         020.00
+00                    000000.00
+05 newbuyer        fulluser        000005.00
+00                    000000.00
+00                    000000.00

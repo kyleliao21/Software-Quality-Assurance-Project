@@ -1,0 +1,13 @@
+=== Day 1: Back End log ===
+ERROR: Already owned: 'fulluser' already owns 'Stardew Valley' (transaction: 04 Stardew Valley             selluser        fulluser        015.00)
+
+=== Day 2: Back End log ===
+
+=== Day 3: Back End log ===
+ERROR: Unknown game: 'Terraria' is not for sale by 'selluser' (transaction: 04 Terraria                   selluser        buyuser         009.99)
+
+=== Day 4: Back End log ===
+
+=== Day 5: Back End log ===
+ERROR: Duplicate username: user 'tempuser' already exists (transaction: 01 tempuser        FS 000000.00)
+

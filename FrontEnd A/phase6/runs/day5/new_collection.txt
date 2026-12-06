@@ -1,0 +1,11 @@
+Hades                      buyuser        
+Portal 2                   fulluser       
+Stardew Valley             buyuser        
+Stardew Valley             fulluser       
+Celeste                    newbuyer       
+Terraria                   fulluser       
+Celeste                    buyuser        
+Pricey Game                richuser       
+Balatro                    newbuyer       
+Indie Jam                  newbuyer       
+END                                       
