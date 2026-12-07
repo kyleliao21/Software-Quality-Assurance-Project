@@ -110,7 +110,7 @@ make
 
 **Transaction codes written to the daily file:** `01` create, `02` delete, `03` sell, `04` buy, `05` refund, `06` add credit, `00` end of session.
 
-The Front End never crashes on bad input; it prints an error and asks again. Its requirements tests are in `FrontEndA/phase3` (`bash run_tests.sh`): 147 tests, all passing.
+The Front End never crashes on bad input; it prints an error and asks again. Its requirements tests are in `FrontEndA/phase3` (`SKIP_BUILD=1 bash run_tests.sh`): 147 tests, all passing.
 
 ---
 

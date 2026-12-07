@@ -34,10 +34,26 @@ OUTPUT_ROOT="outputs"
 name_prefix="$1"                                # optional: only run tests starting with this
 
 # ---- 1. Build the Front End so the tests always run the latest code ----
-echo "Building the Front End..."
-if ! make -s -C "$FRONTEND_DIR"; then
-    echo "Build failed, no tests were run."
-    exit 1
+# Git Bash on Windows often has no "make", so fall back to mingw32-make, then g++ directly.
+build_frontend() {
+    if command -v make > /dev/null 2>&1; then
+        make -s -C "$FRONTEND_DIR"
+    elif command -v mingw32-make > /dev/null 2>&1; then
+        mingw32-make -s -C "$FRONTEND_DIR"
+    else
+        echo "make was not found; building with g++ directly..."
+        (cd "$FRONTEND_DIR" && g++ -std=c++17 -Wall -Wextra -o frontend src/*.cpp)
+    fi
+}
+
+if [ -n "$SKIP_BUILD" ]; then
+    echo "SKIP_BUILD is set, using the existing Front End program."
+else
+    echo "Building the Front End..."
+    if ! build_frontend; then
+        echo "Build failed, no tests were run."
+        exit 1
+    fi
 fi
 
 # ---- 2. Make a new, empty folder for this run's actual outputs ----
